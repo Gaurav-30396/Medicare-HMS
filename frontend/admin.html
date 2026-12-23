@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | MediCare</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+    <script type="module" src="js/admin.js"></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <a href="index.html" class="logo">MediCare</a>
+
+        <div class="admin-info">
+            <span>Administrator</span>
+            <button id="logoutBtn" class="logout-btn">Logout</button>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+
+        <!-- PAGE HEADING -->
+        <section class="page-heading">
+            <h1>Admin Dashboard</h1>
+            <p>Manage your hospital operations from one place.</p>
+        </section>
+
+        <!-- SUMMARY CARDS -->
+        <section class="summary-section">
+
+            <div class="summary-card">
+                <div class="card-icon">👨‍⚕️</div>
+                <div>
+                    <h3>Total Doctors</h3>
+                    <p id="doctorCount">0</p>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="card-icon">👥</div>
+                <div>
+                    <h3>Total Patients</h3>
+                    <p id="patientCount">0</p>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="card-icon">📅</div>
+                <div>
+                    <h3>Appointments</h3>
+                    <p id="appointmentCount">0</p>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="card-icon">🏥</div>
+                <div>
+                    <h3>Departments</h3>
+                    <p id="departmentCount">0</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- MANAGEMENT SECTION -->
+        <section class="management-section">
+
+            <h2>Hospital Management</h2>
+
+            <div class="management-grid">
+
+                <a href="doctor.html" class="management-card">
+                    <h3>Manage Doctors</h3>
+                    <p>Add, view and deactivate doctors.</p>
+                    <span>Manage Doctors →</span>
+                </a>
+
+                <a href="patient.html" class="management-card">
+                    <h3>Manage Patients</h3>
+                    <p>View registered patient details.</p>
+                    <span>Manage Patients →</span>
+                </a>
+
+                <a href="department.html" class="management-card">
+                    <h3>Manage Departments</h3>
+                    <p>Create and manage hospital departments.</p>
+                    <span>Manage Departments →</span>
+                </a>
+
+                <a href="manage-appointments.html" class="management-card">
+                    <h3>Manage Appointments</h3>
+                    <p>Monitor hospital appointments.</p>
+                    <span>Manage Appointments →</span>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 MediCare. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

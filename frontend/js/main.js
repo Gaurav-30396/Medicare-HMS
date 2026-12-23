@@ -1,0 +1,152 @@
+
+import { registerUser, loginUser, getProfile } from "./api.js";
+
+const navLinks = document.querySelectorAll(".nav-links a");
+
+const sections = document.querySelectorAll("main section[id]");
+
+
+// Highlight clicked navigation link
+navLinks.forEach(link => {
+
+    link.addEventListener("click", function () {
+
+        navLinks.forEach(item => {
+            item.classList.remove("active");
+        });
+
+        this.classList.add("active");
+
+    });
+
+});
+
+
+// Automatically highlight link based on visible section
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            navLinks.forEach(link => {
+
+                link.classList.remove("active");
+
+                if (link.getAttribute("href") === "#" + entry.target.id) {
+                    link.classList.add("active");
+                }
+
+            });
+
+        }
+
+    });
+
+}, {
+    threshold: 0.25
+});
+
+
+sections.forEach(section => {
+    observer.observe(section);
+});
+
+
+const signupForm = document.getElementById("signupForm");
+
+if (signupForm) {
+
+    signupForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const password = document.getElementById("password");
+        const confirmPassword = document.getElementById("confirmPassword");
+        const passwordError = document.getElementById("passwordError");
+
+        if (password.value !== confirmPassword.value) {
+
+            passwordError.textContent = "Passwords don't match";
+
+        } else {
+
+            passwordError.textContent = "";
+
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+            const userPassword = password.value;
+
+            const result = await registerUser(name, email, userPassword);
+
+            const signupMessage = document.getElementById("signupMessage");
+
+            if (result.success) {
+
+                signupMessage.textContent = result.message;
+                signupMessage.style.color = "green";
+
+                setTimeout(() => {
+                    window.location.href = "index.html";
+                }, 1500);
+
+            }
+            else {
+
+                signupMessage.textContent = result.message;
+                signupMessage.style.color = "red";
+
+            }
+        }
+
+    });
+
+}
+
+
+const loginForm = document.getElementById("loginForm");
+
+if (loginForm) {
+
+    loginForm.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        const password = document.getElementById("password");
+        const email = document.getElementById("email");
+
+        const userEmail = email.value;
+        const userPassword = password.value;
+
+        const result = await loginUser(userEmail, userPassword);
+
+        const loginMessage = document.getElementById("loginMessage");
+
+        if (result.success) {
+
+            loginMessage.textContent = result.message;
+            loginMessage.style.color = "green";
+
+            setTimeout(() => {
+
+                if (result.data.role === "admin") {
+                    window.location.href = "admin.html";
+                }
+                else if (result.data.role === "doctor") {
+                    window.location.href = "doctor-dashboard.html";
+                }
+                else if (result.data.role === "patient") {
+                    window.location.href = "index2.html";
+                }
+
+            }, 1500);
+
+        } else {
+
+            loginMessage.textContent = result.message;
+            loginMessage.style.color = "red";
+
+        }
+
+    });
+
+}

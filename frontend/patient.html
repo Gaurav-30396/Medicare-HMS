@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Management | MediCare</title>
+
+    <link rel="stylesheet" href="css/patient.css">
+    <script type="module" src="js/patient.js"></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <a href="admin.html" class="logo">MediCare</a>
+
+        <div class="admin-info">
+            <span>Patient Management</span>
+            <a href="admin.html" class="back-btn">Back to Dashboard</a>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="page-heading">
+            <h1>Manage Patients</h1>
+            <p>View all registered patients in the hospital.</p>
+        </section>
+
+        <section class="patient-summary">
+            <div class="summary-card">
+                <h3>Total Patients</h3>
+                <p id="patientCount">0</p>
+            </div>
+        </section>
+
+        <section class="patient-section">
+
+            <div class="section-heading">
+                <h2>Registered Patients</h2>
+            </div>
+
+            <p id="statusMessage"></p>
+
+            <div id="patientList" class="patient-grid">
+                <!-- Patient cards will be added dynamically -->
+            </div>
+
+            <p id="emptyMessage" style="display: none;">
+                No patients registered yet.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 MediCare. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Doctor Dashboard | MediCare</title>
+
+    <link rel="stylesheet" href="css/doctor-dashboard.css">
+
+    <script type="module" src="js/doctor-dashboard.js"></script>
+</head>
+
+<body>
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header class="dashboard-header">
+
+        <div class="logo">
+            <h2>MediCare</h2>
+        </div>
+
+        <div class="header-right">
+            <span id="doctorName">Doctor</span>
+
+            <button id="logoutBtn" class="logout-btn">
+                Logout
+            </button>
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         MAIN DASHBOARD
+    ========================== -->
+
+    <main class="dashboard-container">
+
+        <!-- Welcome Section -->
+
+        <section class="welcome-section">
+
+            <div>
+                <h1>Doctor Dashboard</h1>
+                <p>Manage your appointments and patient visits.</p>
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             SUMMARY CARDS
+        ========================== -->
+
+        <section class="stats-container">
+
+            <div class="stat-card">
+                <h3>Total Appointments</h3>
+                <p id="totalCount">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Pending</h3>
+                <p id="pendingCount">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Confirmed</h3>
+                <p id="confirmedCount">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Completed</h3>
+                <p id="completedCount">0</p>
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             APPOINTMENTS SECTION
+        ========================== -->
+
+        <section class="appointments-section">
+
+            <div class="section-header">
+                <div>
+                    <h2>My Appointments</h2>
+                    <p>View and manage your patient appointments.</p>
+                </div>
+            </div>
+
+
+            <!-- Status Filters -->
+
+            <div class="filter-container">
+
+                <button class="filter-btn active" data-status="all">
+                    All
+                </button>
+
+                <button class="filter-btn" data-status="pending">
+                    Pending
+                </button>
+
+                <button class="filter-btn" data-status="confirmed">
+                    Confirmed
+                </button>
+
+                <button class="filter-btn" data-status="completed">
+                    Completed
+                </button>
+
+                <button class="filter-btn" data-status="rejected">
+                    Rejected
+                </button>
+
+                <button class="filter-btn" data-status="cancelled">
+                    Cancelled
+                </button>
+
+            </div>
+
+
+            <!-- Status Message -->
+
+            <p id="statusMessage"></p>
+
+
+            <!-- Appointment List -->
+
+            <div id="appointmentList" class="appointment-list">
+
+                <!-- Appointment cards will be generated using JavaScript -->
+
+            </div>
+
+
+            <!-- Empty Message -->
+
+            <div id="emptyMessage" class="empty-message" hidden>
+                <h3>No Appointments Found</h3>
+                <p>You don't have any appointments in this category.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

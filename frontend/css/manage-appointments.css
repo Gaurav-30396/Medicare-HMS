@@ -1,0 +1,263 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #F3F6FA;
+    color: #142D4E;
+}
+
+/* Header */
+
+.header {
+    width: 100%;
+    height: 75px;
+    background: #142D4E;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6%;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.header-right span {
+    font-size: 15px;
+}
+
+.header-right button {
+    padding: 10px 20px;
+    background: white;
+    color: #142D4E;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.header-right button:hover {
+    background: #E2E8F0;
+}
+
+/* Main Container */
+
+.container {
+    width: 88%;
+    max-width: 1250px;
+    margin: 40px auto;
+}
+
+/* Page Heading */
+
+.page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.page-heading h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.page-heading p {
+    color: #64748B;
+    font-size: 15px;
+}
+
+/* Appointment Summary */
+
+.appointment-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.summary-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 3px 12px rgba(20, 45, 78, 0.04);
+}
+
+.summary-card h3 {
+    color: #64748B;
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.summary-card p {
+    font-size: 30px;
+    font-weight: 700;
+    color: #142D4E;
+}
+
+/* Appointments Section */
+
+.appointments-section {
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 3px 12px rgba(20, 45, 78, 0.04);
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+}
+
+/* Appointment List */
+
+.appointment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Empty and Status Messages */
+
+.empty-message {
+    text-align: center;
+    padding: 35px 15px;
+    color: #64748B;
+    font-size: 15px;
+}
+
+#statusMessage {
+    color: #64748B;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+
+    .header {
+        padding: 0 5%;
+        height: 65px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .header-right {
+        gap: 12px;
+    }
+
+    .header-right span {
+        font-size: 12px;
+    }
+
+    .header-right button {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .container {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    .page-heading h1 {
+        font-size: 23px;
+    }
+
+    .appointments-section {
+        padding: 18px;
+    }
+
+}
+
+.appointment-card {
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 22px;
+    background: #FFFFFF;
+}
+
+.appointment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.appointment-header h3 {
+    font-size: 18px;
+}
+
+.appointment-status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+    background: #E2E8F0;
+    color: #334155;
+}
+
+.appointment-status.pending {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.appointment-status.confirmed {
+    background: #DBEAFE;
+    color: #1E40AF;
+}
+
+.appointment-status.rejected,
+.appointment-status.cancelled {
+    background: #FEE2E2;
+    color: #991B1B;
+}
+
+.appointment-status.completed {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+.appointment-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+    color: #475569;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .appointment-details {
+        grid-template-columns: 1fr;
+    }
+
+    .appointment-header {
+        align-items: flex-start;
+    }
+}

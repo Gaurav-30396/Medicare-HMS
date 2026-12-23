@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Appointment | MediCare</title>
+
+    <link rel="stylesheet" href="css/book-appointment.css">
+    <script type="module" src="js/book-appointment.js"></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <a href="index2.html" class="logo">MediCare</a>
+        <a href="profile.html" class="back-link">Back to Profile</a>
+    </header>
+
+    <main class="booking-container">
+
+        <div class="page-heading">
+            <h1>Book an Appointment</h1>
+            <p>Select a doctor to schedule your appointment.</p>
+        </div>
+
+        <section class="doctor-section">
+
+            <h2>Available Doctors</h2>
+
+            <div id="doctorList" class="doctor-list">
+                <!-- Doctor cards will be inserted here -->
+            </div>
+
+            <p id="emptyMessage" class="empty-message">
+                No doctors are currently available.
+            </p>
+
+        </section>
+        
+<section id="bookingFormSection" class="booking-form-section" hidden>
+    <h2>Book Your Appointment</h2>
+
+    <p id="selectedDoctor"></p>
+
+    <form id="appointmentForm">
+        <label for="startTime">Start Time</label>
+        <input type="datetime-local" id="startTime" required>
+
+        <label for="endTime">End Time</label>
+        <input type="datetime-local" id="endTime" required>
+
+        <label for="reason">Reason for Appointment</label>
+        <textarea id="reason" rows="4" required></textarea>
+
+        <button type="submit" class="book-btn">
+            Confirm Appointment
+        </button>
+
+        <button type="button" id="cancelBookingBtn">
+            Cancel
+        </button>
+    </form>
+
+    <p id="formMessage"></p>
+</section>
+
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 MediCare. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

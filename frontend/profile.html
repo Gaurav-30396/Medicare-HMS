@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | MediCare</title>
+
+    <link rel="stylesheet" href="css/profile.css">
+    <script type="module" src="js/profile.js"></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <a href="index.html" class="logo">MediCare</a>
+        <a href="index2.html" class="back-link">Back to Home</a>
+    </header>
+
+    <!-- Profile Section -->
+    <main class="profile-container">
+
+        <div class="profile-heading">
+            <h1>My Profile</h1>
+            <p>Manage your personal information and account.</p>
+        </div>
+
+        <section class="profile-card">
+
+            <!-- Profile Avatar -->
+            <div class="profile-avatar">
+                <span id="avatarInitial">U</span>
+            </div>
+
+            <h2 id="profileName">Your Name</h2>
+            <p class="profile-subtitle">Patient Account</p>
+
+            <div class="divider"></div>
+
+            <!-- Name Section -->
+            <div class="detail-section">
+
+                <div class="detail-heading">
+                    <label for="nameInput">Full Name</label>
+                    <button class="edit-btn" id="editNameBtn">Edit</button>
+                </div>
+
+                <div class="input-group">
+                    <input
+                        type="text"
+                        id="nameInput"
+                        value="Your Name"
+                        readonly
+                    >
+
+                    <div class="action-buttons" id="nameActions">
+                        <button class="save-btn" id="saveNameBtn">Save</button>
+                        <button class="cancel-btn" id="cancelNameBtn">Cancel</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Email Section -->
+            <div class="detail-section">
+
+                <div class="detail-heading">
+                    <label for="emailInput">Email Address</label>
+                    <button class="edit-btn" id="editEmailBtn">Edit</button>
+                </div>
+
+                <div class="input-group">
+                    <input
+                        type="email"
+                        id="emailInput"
+                        value="your@email.com"
+                        readonly
+                    >
+
+                    <div class="action-buttons" id="emailActions">
+                        <button class="save-btn" id="saveEmailBtn">Save</button>
+                        <button class="cancel-btn" id="cancelEmailBtn">Cancel</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Account Actions -->
+            <div class="account-actions">
+
+                <h3>Account Actions</h3>
+
+                <button class="appointment-btn" id="appointmentBtn">
+                    Appointment Details
+                </button>
+
+                <button class="logout-btn" id="logoutBtn">
+                    Logout
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 MediCare. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Appointments | MediCare</title>
+
+    <link rel="stylesheet" href="css/appointment.css">
+    <script type="module" src="js/appointment.js"></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <a href="index2.html" class="logo">MediCare</a>
+
+        <a href="profile.html" class="back-link">
+            Back to Profile
+        </a>
+    </header>
+
+
+    <!-- Main Section -->
+    <main class="appointments-container">
+
+        <!-- Page Heading -->
+        <div class="page-heading">
+            <h1>My Appointments</h1>
+            <p>View and manage your hospital appointments.</p>
+        </div>
+
+
+        <!-- Appointment Summary -->
+        <section class="summary-section">
+
+            <div class="summary-card">
+                <span class="summary-number" id="totalCount">0</span>
+                <p>Total Appointments</p>
+            </div>
+
+            <div class="summary-card">
+                <span class="summary-number" id="confirmedCount">0</span>
+                <p>Confirmed</p>
+            </div>
+
+            <div class="summary-card">
+                <span class="summary-number" id="pendingCount">0</span>
+                <p>Pending</p>
+            </div>
+
+            <div class="summary-card">
+                <span class="summary-number" id="cancelledCount">0</span>
+                <p>Cancelled</p>
+            </div>
+
+        </section>
+
+
+        <!-- Appointment List -->
+        <section class="appointment-section">
+
+            <div class="section-heading">
+                <h2>Appointment History</h2>
+            </div>
+
+            <!-- JavaScript will dynamically insert appointment cards here -->
+            <div class="appointment-list" id="appointmentList">
+            </div>
+
+            <!-- Displayed when there are no appointments -->
+            <p class="empty-message" id="emptyMessage">
+                You don't have any appointments yet.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 MediCare. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

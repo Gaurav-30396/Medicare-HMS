@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Appointments | MediCare</title>
+    <link rel="stylesheet" href="./css/manage-appointments.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">MediCare</div>
+
+        <div class="header-right">
+            <span>Administrator</span>
+            <button id="logoutBtn">Logout</button>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="page-heading">
+            <div>
+                <h1>Appointment Management</h1>
+                <p>View and monitor all hospital appointments.</p>
+            </div>
+        </section>
+
+        <section class="appointment-summary">
+            <div class="summary-card">
+                <h3>Total Appointments</h3>
+                <p id="appointmentCount">0</p>
+            </div>
+        </section>
+
+        <section class="appointments-section">
+
+            <div class="section-heading">
+                <h2>All Appointments</h2>
+            </div>
+
+            <div id="statusMessage"></div>
+
+            <div id="appointmentList" class="appointment-list"></div>
+
+            <p id="emptyMessage" class="empty-message" hidden>
+                No appointments found.
+            </p>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="./js/manage-appointments.js"></script>
+
+</body>
+
+</html>

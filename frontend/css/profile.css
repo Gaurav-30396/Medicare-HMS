@@ -1,0 +1,253 @@
+
+/* Global */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f8fc;
+    color: #18324b;
+    min-height: 100vh;
+}
+
+/* Header */
+.header {
+    background: #0b2441;
+    padding: 16px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.back-link {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* Profile Container */
+.profile-container {
+    max-width: 650px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+.profile-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.profile-heading h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.profile-heading p {
+    color: #718096;
+    font-size: 14px;
+}
+
+/* Profile Card */
+.profile-card {
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+}
+
+/* Avatar */
+.profile-avatar {
+    width: 75px;
+    height: 75px;
+    background: #0b4778;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: bold;
+    margin: 0 auto 15px;
+}
+
+.profile-card > h2 {
+    text-align: center;
+    font-size: 22px;
+}
+
+.profile-subtitle {
+    text-align: center;
+    color: #718096;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+/* Divider */
+.divider {
+    height: 1px;
+    background: #e5eaf0;
+    margin: 25px 0;
+}
+
+/* Profile Details */
+.detail-section {
+    margin-bottom: 22px;
+}
+
+.detail-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 9px;
+}
+
+.detail-heading label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.edit-btn {
+    border: none;
+    background: none;
+    color: #0875c9;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.edit-btn:hover {
+    text-decoration: underline;
+}
+
+/* Input Fields */
+.input-group input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce4ec;
+    border-radius: 6px;
+    font-size: 15px;
+    color: #18324b;
+    background: #f8fafc;
+    outline: none;
+}
+
+.input-group input:not([readonly]) {
+    background: white;
+    border-color: #0875c9;
+}
+
+/* Save and Cancel Buttons */
+.action-buttons {
+    display: none;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.action-buttons button {
+    padding: 9px 17px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.save-btn {
+    background: #0875c9;
+    color: white;
+}
+
+.save-btn:hover {
+    background: #065b9c;
+}
+
+.cancel-btn {
+    background: #e9eef3;
+    color: #18324b;
+}
+
+.cancel-btn:hover {
+    background: #dce4ec;
+}
+
+/* Account Actions */
+.account-actions h3 {
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+/* Appointment Button */
+.appointment-btn {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 12px;
+    border: none;
+    background: #0b4778;
+    color: white;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.appointment-btn:hover {
+    background: #08365c;
+}
+
+/* Logout Button */
+.logout-btn {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dc3545;
+    background: white;
+    color: #dc3545;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: #dc3545;
+    color: white;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #718096;
+    font-size: 13px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+
+    .profile-container {
+        margin: 30px auto;
+    }
+
+    .profile-card {
+        padding: 25px 20px;
+    }
+
+    .profile-heading h1 {
+        font-size: 25px;
+    }
+
+}
