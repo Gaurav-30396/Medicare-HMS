@@ -10,6 +10,13 @@ import jwt from "jsonwebtoken";
 import { Doctor } from "../models/doctor.model.js";
 import mongoose from "mongoose";
 
+// Cookie options for local and production environments
+const options = {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "strict"
+};
+
 const registerUser = asyncHandler(async (req, res) => {
 
     const { name, email, password } = req.body;
@@ -55,13 +62,6 @@ const registerUser = asyncHandler(async (req, res) => {
     user.refreshToken = refreshToken;
     await user.save({ validateBeforeSave: false });
 
-    // Cookie options
-    const options = {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "strict"
-    };
-
     // Fetch safe user details
     const createdUser = await User.findById(user._id)
         .select("-password -refreshToken");
@@ -76,8 +76,11 @@ const registerUser = asyncHandler(async (req, res) => {
             data: createdUser
         });
 });
+
 const loginUser = asyncHandler(async (req, res) => {
-    const { email, password } = req.body
+
+    const { email, password } = req.body;
+
     if (!email?.trim()) {
         throw new ApiError(400, "Email is required");
     }
@@ -85,36 +88,39 @@ const loginUser = asyncHandler(async (req, res) => {
     if (!password) {
         throw new ApiError(400, "Password is required");
     }
+
     const normalizedEmail = email.trim().toLowerCase();
 
     const user = await User.findOne({
         email: normalizedEmail
     });
+
     if (!user) {
-        throw new ApiError(401, "invalid email or papssword")
+        throw new ApiError(401, "invalid email or papssword");
     }
-    const isPasswordValid = await user.isPasswordCorrect(password)
+
+    const isPasswordValid = await user.isPasswordCorrect(password);
+
     if (!isPasswordValid) {
-        throw new ApiError(401, "invalid email or  password")
+        throw new ApiError(401, "invalid email or password");
     }
+
     if (!user.isActive) {
-        
-    throw new ApiError(403, "Your account has been deactivated");
-}
+        throw new ApiError(403, "Your account has been deactivated");
+    }
+
     const accessToken = generateAccessToken(user);
     const refreshToken = generateRefreshToken(user);
+
     user.refreshToken = refreshToken;
 
     await user.save({
         validateBeforeSave: false
     });
+
     const loggedInUser = await User.findById(user._id)
         .select("-password -refreshToken");
-    const options = {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "strict"
-    };
+
     return res.status(200)
         .cookie("accessToken", accessToken, options)
         .cookie("refreshToken", refreshToken, options)
@@ -123,21 +129,23 @@ const loginUser = asyncHandler(async (req, res) => {
             data: loggedInUser,
             message: "User logged in successfully"
         });
-})
-
+});
 
 const refreshAccessToken = asyncHandler(async (req, res) => {
 
     // 1. Get incoming refresh token
-    const incomingRefreshToken = req.cookies?.refreshToken
+    const incomingRefreshToken = req.cookies?.refreshToken;
+
     // 2. Verify refresh token
     if (!incomingRefreshToken) {
         throw new ApiError(401, "Refresh token is required");
     }
+
     const decodedToken = jwt.verify(
         incomingRefreshToken,
         process.env.REFRESH_TOKEN_SECRET
     );
+
     // 3. Find user
     const user = await User.findById(decodedToken._id);
 
@@ -149,25 +157,19 @@ const refreshAccessToken = asyncHandler(async (req, res) => {
     if (incomingRefreshToken !== user.refreshToken) {
         throw new ApiError(401, "Invalid refresh token");
     }
-    // 5. Generate new tokens
 
+    // 5. Generate new tokens
     const accessToken = generateAccessToken(user);
     const refreshToken = generateRefreshToken(user);
 
     // 6. Save new refresh token
-
     user.refreshToken = refreshToken;
+
     await user.save({
         validateBeforeSave: false
     });
 
     // 7. Send response
-    const options = {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "strict"
-    };
-
     return res.status(200)
         .cookie("accessToken", accessToken, options)
         .cookie("refreshToken", refreshToken, options)
@@ -192,12 +194,6 @@ const logoutUser = asyncHandler(async (req, res) => {
         }
     );
 
-    const options = {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "strict"
-    };
-
     return res.status(200)
         .clearCookie("accessToken", options)
         .clearCookie("refreshToken", options)
@@ -208,6 +204,7 @@ const logoutUser = asyncHandler(async (req, res) => {
 });
 
 const getProfile = asyncHandler(async (req, res) => {
+
     const user = req.user;
 
     if (!user) {
@@ -223,26 +220,27 @@ const getProfile = asyncHandler(async (req, res) => {
     });
 });
 
-const getPatients = asyncHandler(async(req,res)=>{
+const getPatients = asyncHandler(async (req, res) => {
+
     const patients = await User.find({
         role: "patient",
         isActive: true
-    }).select("-password -refreshToken")
-    if(patients.length === 0){
+    }).select("-password -refreshToken");
+
+    if (patients.length === 0) {
         return res.status(200).json({
             success: true,
             data: [],
             message: "No Patient found"
-        })
+        });
     }
+
     res.status(200).json({
         success: true,
         message: "patients fetched successfully",
         data: patients
-    })
-})
-
-
+    });
+});
 
 export {
     registerUser,
@@ -251,5 +249,4 @@ export {
     logoutUser,
     getProfile,
     getPatients
-    
 };
