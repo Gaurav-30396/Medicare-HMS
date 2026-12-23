@@ -466,4 +466,102 @@ export async function cancelAppointment(appointmentId) {
 
 
 
-//
+
+// Get logged-in doctor's appointments
+export async function getDoctorAppointments() {
+
+    try {
+        const response = await fetch(
+            `${API_BASE_URL}/api/v1/appointments/doctor/my-appointments`,
+            {
+                method: "GET",
+                credentials: "include"
+            }
+        );
+
+        return await response.json();
+
+    } catch (error) {
+        console.error("Get doctor appointments error:", error);
+
+        return {
+            success: false,
+            message: "Unable to fetch doctor appointments."
+        };
+    }
+}
+
+
+// Confirm appointment
+export async function confirmAppointment(appointmentId) {
+
+    try {
+        const response = await fetch(
+            `${API_BASE_URL}/api/v1/appointments/${appointmentId}/confirm`,
+            {
+                method: "PATCH",
+                credentials: "include"
+            }
+        );
+
+        return await response.json();
+
+    } catch (error) {
+        console.error("Confirm appointment error:", error);
+
+        return {
+            success: false,
+            message: "Unable to confirm appointment."
+        };
+    }
+}
+
+
+// Reject appointment
+export async function rejectAppointment(appointmentId) {
+
+    try {
+        const response = await fetch(
+            `${API_BASE_URL}/api/v1/appointments/${appointmentId}/reject`,
+            {
+                method: "PATCH",
+                credentials: "include"
+            }
+        );
+
+        return await response.json();
+
+    } catch (error) {
+        console.error("Reject appointment error:", error);
+
+        return {
+            success: false,
+            message: "Unable to reject appointment."
+        };
+    }
+}
+
+
+// Complete appointment
+export async function completeAppointment(appointmentId) {
+
+    try {
+        const response = await fetch(
+            `${API_BASE_URL}/api/v1/appointments/${appointmentId}/complete`,
+            {
+                method: "PATCH",
+                credentials: "include"
+            }
+        );
+
+        return await response.json();
+
+    } catch (error) {
+        console.error("Complete appointment error:", error);
+
+        return {
+            success: false,
+            message: "Unable to complete appointment."
+        };
+    }
+}
