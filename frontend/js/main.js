@@ -68,7 +68,35 @@ if (sections.length > 0 && navLinks.length > 0) {
 
 const togglePasswordButtons = document.querySelectorAll(".eye-btn");
 
+const eyeIcon = `
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="20" height="20" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round"
+     stroke-linejoin="round">
+    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+    <circle cx="12" cy="12" r="3"/>
+</svg>
+`;
+
+const eyeOffIcon = `
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="20" height="20" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round"
+     stroke-linejoin="round">
+    <path d="M3 3l18 18"/>
+    <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+    <path d="M9.9 5.1A10.9 10.9 0 0 1 12 5c5 0 9 4 10 7-0.5 1.5-1.5 2.8-3 3.8"/>
+    <path d="M6.6 6.6C4.6 7.6 3 9.1 2 12c1 3 5 7 10 7 1.2 0 2.3-.2 3.3-.6"/>
+</svg>
+`;
+
+
 togglePasswordButtons.forEach(button => {
+
+    // Set initial eye icon
+    button.innerHTML = eyeIcon;
 
     button.addEventListener("click", function () {
 
@@ -79,7 +107,7 @@ togglePasswordButtons.forEach(button => {
 
         passwordInput.type = isPassword ? "text" : "password";
 
-        this.textContent = isPassword ? "🙈" : "👁";
+        this.innerHTML = isPassword ? eyeOffIcon : eyeIcon;
 
         this.setAttribute(
             "aria-label",
