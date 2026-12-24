@@ -1,6 +1,11 @@
 
 import { registerUser, loginUser, getProfile } from "./api.js";
 
+
+// =========================
+// NAVIGATION
+// =========================
+
 const navLinks = document.querySelectorAll(".nav-links a");
 
 const sections = document.querySelectorAll("main section[id]");
@@ -23,41 +28,79 @@ navLinks.forEach(link => {
 
 
 // Automatically highlight link based on visible section
-const observer = new IntersectionObserver((entries) => {
+if (sections.length > 0 && navLinks.length > 0) {
 
-    entries.forEach(entry => {
+    const observer = new IntersectionObserver((entries) => {
 
-        if (entry.isIntersecting) {
+        entries.forEach(entry => {
 
-            navLinks.forEach(link => {
+            if (entry.isIntersecting) {
 
-                link.classList.remove("active");
+                navLinks.forEach(link => {
 
-                if (link.getAttribute("href") === "#" + entry.target.id) {
-                    link.classList.add("active");
-                }
+                    link.classList.remove("active");
 
-            });
+                    if (link.getAttribute("href") === "#" + entry.target.id) {
+                        link.classList.add("active");
+                    }
 
-        }
+                });
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.25
+    });
+
+
+    sections.forEach(section => {
+        observer.observe(section);
+    });
+
+}
+
+
+// =========================
+// SHOW / HIDE PASSWORD
+// =========================
+
+const togglePasswordButtons = document.querySelectorAll(".eye-btn");
+
+togglePasswordButtons.forEach(button => {
+
+    button.addEventListener("click", function () {
+
+        const passwordWrapper = this.closest(".password-wrapper");
+        const passwordInput = passwordWrapper.querySelector("input");
+
+        const isPassword = passwordInput.type === "password";
+
+        passwordInput.type = isPassword ? "text" : "password";
+
+        this.textContent = isPassword ? "🙈" : "👁";
+
+        this.setAttribute(
+            "aria-label",
+            isPassword ? "Hide password" : "Show password"
+        );
 
     });
 
-}, {
-    threshold: 0.25
 });
 
 
-sections.forEach(section => {
-    observer.observe(section);
-});
-
+// =========================
+// SIGNUP
+// =========================
 
 const signupForm = document.getElementById("signupForm");
 
 if (signupForm) {
 
     signupForm.addEventListener("submit", async function (event) {
+
         event.preventDefault();
 
         const password = document.getElementById("password");
@@ -67,41 +110,46 @@ if (signupForm) {
         if (password.value !== confirmPassword.value) {
 
             passwordError.textContent = "Passwords don't match";
+            passwordError.style.color = "red";
+
+            return;
+
+        }
+
+        passwordError.textContent = "";
+
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const userPassword = password.value;
+
+        const result = await registerUser(name, email, userPassword);
+
+        const signupMessage = document.getElementById("signupMessage");
+
+        if (result.success) {
+
+            signupMessage.textContent = result.message;
+            signupMessage.style.color = "green";
+
+            setTimeout(() => {
+                window.location.href = "index.html";
+            }, 1500);
 
         } else {
 
-            passwordError.textContent = "";
+            signupMessage.textContent = result.message;
+            signupMessage.style.color = "red";
 
-            const name = document.getElementById("name").value;
-            const email = document.getElementById("email").value;
-            const userPassword = password.value;
-
-            const result = await registerUser(name, email, userPassword);
-
-            const signupMessage = document.getElementById("signupMessage");
-
-            if (result.success) {
-
-                signupMessage.textContent = result.message;
-                signupMessage.style.color = "green";
-
-                setTimeout(() => {
-                    window.location.href = "index.html";
-                }, 1500);
-
-            }
-            else {
-
-                signupMessage.textContent = result.message;
-                signupMessage.style.color = "red";
-
-            }
         }
 
     });
 
 }
 
+
+// =========================
+// LOGIN
+// =========================
 
 const loginForm = document.getElementById("loginForm");
 
