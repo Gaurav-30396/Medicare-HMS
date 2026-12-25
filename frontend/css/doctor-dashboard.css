@@ -1,7 +1,7 @@
 
-/* =========================
-   GLOBAL STYLING
-========================= */
+
+
+
 
 * {
     margin: 0;
@@ -16,9 +16,9 @@ body {
 }
 
 
-/* =========================
-   HEADER
-========================= */
+
+
+
 
 .dashboard-header {
     background-color: #142D4E;
@@ -68,9 +68,9 @@ body {
 }
 
 
-/* =========================
-   MAIN CONTAINER
-========================= */
+
+
+
 
 .dashboard-container {
     width: 88%;
@@ -79,9 +79,9 @@ body {
 }
 
 
-/* =========================
-   WELCOME SECTION
-========================= */
+
+
+
 
 .welcome-section {
     display: flex;
@@ -103,9 +103,9 @@ body {
 }
 
 
-/* =========================
-   SUMMARY CARDS
-========================= */
+
+
+
 
 .stats-container {
     display: grid;
@@ -146,9 +146,9 @@ body {
 }
 
 
-/* =========================
-   APPOINTMENTS SECTION
-========================= */
+
+
+
 
 .appointments-section {
     background-color: white;
@@ -180,9 +180,9 @@ body {
 }
 
 
-/* =========================
-   STATUS FILTERS
-========================= */
+
+
+
 
 .filter-container {
     display: flex;
@@ -220,9 +220,9 @@ body {
 }
 
 
-/* =========================
-   APPOINTMENT LIST
-========================= */
+
+
+
 
 .appointment-list {
     display: flex;
@@ -231,9 +231,9 @@ body {
 }
 
 
-/* =========================
-   APPOINTMENT CARD
-========================= */
+
+
+
 
 .appointment-card {
     padding: 22px;
@@ -265,9 +265,9 @@ body {
 }
 
 
-/* =========================
-   APPOINTMENT DETAILS
-========================= */
+
+
+
 
 .appointment-info {
     display: grid;
@@ -290,9 +290,9 @@ body {
 }
 
 
-/* =========================
-   STATUS TAGS
-========================= */
+
+
+
 
 .status {
     padding: 6px 12px;
@@ -329,9 +329,9 @@ body {
 }
 
 
-/* =========================
-   APPOINTMENT ACTION BUTTONS
-========================= */
+
+
+
 
 .action-buttons {
     display: flex;
@@ -382,9 +382,9 @@ body {
 }
 
 
-/* =========================
-   STATUS MESSAGE
-========================= */
+
+
+
 
 #statusMessage {
     font-size: 14px;
@@ -393,9 +393,9 @@ body {
 }
 
 
-/* =========================
-   EMPTY MESSAGE
-========================= */
+
+
+
 
 .empty-message {
     text-align: center;
@@ -415,9 +415,9 @@ body {
 }
 
 
-/* =========================
-   RESPONSIVE DESIGN
-========================= */
+
+
+
 
 @media (max-width: 900px) {
 

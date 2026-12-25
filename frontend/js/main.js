@@ -2,16 +2,16 @@
 import { registerUser, loginUser, getProfile } from "./api.js";
 
 
-// =========================
-// NAVIGATION
-// =========================
+
+
+
 
 const navLinks = document.querySelectorAll(".nav-links a");
 
 const sections = document.querySelectorAll("main section[id]");
 
 
-// Highlight clicked navigation link
+
 navLinks.forEach(link => {
 
     link.addEventListener("click", function () {
@@ -27,7 +27,7 @@ navLinks.forEach(link => {
 });
 
 
-// Automatically highlight link based on visible section
+
 if (sections.length > 0 && navLinks.length > 0) {
 
     const observer = new IntersectionObserver((entries) => {
@@ -62,9 +62,9 @@ if (sections.length > 0 && navLinks.length > 0) {
 }
 
 
-// =========================
-// SHOW / HIDE PASSWORD
-// =========================
+
+
+
 
 const togglePasswordButtons = document.querySelectorAll(".eye-btn");
 
@@ -95,7 +95,7 @@ const eyeOffIcon = `
 
 togglePasswordButtons.forEach(button => {
 
-    // Set initial eye icon
+    
     button.innerHTML = eyeIcon;
 
     button.addEventListener("click", function () {
@@ -119,9 +119,9 @@ togglePasswordButtons.forEach(button => {
 });
 
 
-// =========================
-// SIGNUP
-// =========================
+
+
+
 
 const signupForm = document.getElementById("signupForm");
 
@@ -175,9 +175,9 @@ if (signupForm) {
 }
 
 
-// =========================
-// LOGIN
-// =========================
+
+
+
 
 const loginForm = document.getElementById("loginForm");
 

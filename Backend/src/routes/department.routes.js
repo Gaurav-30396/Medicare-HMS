@@ -19,7 +19,7 @@ import {
 const departmentRouter = Router();
 
 
-// GET ALL ACTIVE DEPARTMENTS — Authenticated users
+
 departmentRouter.get(
     "/getDepartments",
     verifyJWT,
@@ -27,7 +27,7 @@ departmentRouter.get(
 );
 
 
-// GET ALL DEACTIVATED DEPARTMENTS — Admin only
+
 departmentRouter.get(
     "/getDeactivatedDepartments",
     verifyJWT,
@@ -36,7 +36,7 @@ departmentRouter.get(
 );
 
 
-// CREATE DEPARTMENT — Admin only
+
 departmentRouter.post(
     "/createDepartment",
     verifyJWT,
@@ -45,7 +45,7 @@ departmentRouter.post(
 );
 
 
-// UPDATE DEPARTMENT — Admin only
+
 departmentRouter.patch(
     "/:departmentId",
     verifyJWT,
@@ -54,7 +54,7 @@ departmentRouter.patch(
 );
 
 
-// DEACTIVATE DEPARTMENT — Admin only
+
 departmentRouter.patch(
     "/:departmentId/deactivate",
     verifyJWT,
@@ -63,7 +63,7 @@ departmentRouter.patch(
 );
 
 
-// ACTIVATE DEPARTMENT — Admin only
+
 departmentRouter.patch(
     "/:departmentId/activate",
     verifyJWT,
@@ -72,8 +72,8 @@ departmentRouter.patch(
 );
 
 
-// GET DEPARTMENT BY ID — Admin only
-// Keep this dynamic GET route after specific GET routes.
+
+
 departmentRouter.get(
     "/:departmentId",
     verifyJWT,

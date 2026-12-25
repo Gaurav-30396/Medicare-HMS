@@ -9,9 +9,9 @@ import {
 } from "./api.js";
 
 
-// =========================
-// DOM ELEMENTS
-// =========================
+
+
+
 
 const doctorName = document.getElementById("doctorName");
 const logoutBtn = document.getElementById("logoutBtn");
@@ -28,22 +28,22 @@ const statusMessage = document.getElementById("statusMessage");
 const filterButtons = document.querySelectorAll(".filter-btn");
 
 
-// =========================
-// GLOBAL DATA
-// =========================
+
+
+
 
 let appointments = [];
 let activeFilter = "all";
 let messageTimeout = null;
 
 
-// =========================
-// DISPLAY MESSAGE
-// =========================
+
+
+
 
 function showMessage(message, color = "#15803D") {
 
-    // Clear previous timer
+    
     if (messageTimeout) {
         clearTimeout(messageTimeout);
     }
@@ -52,7 +52,7 @@ function showMessage(message, color = "#15803D") {
     statusMessage.style.color = color;
     statusMessage.style.display = "block";
 
-    // Hide message after 3 seconds
+    
     messageTimeout = setTimeout(() => {
 
         statusMessage.textContent = "";
@@ -65,9 +65,9 @@ function showMessage(message, color = "#15803D") {
 }
 
 
-// =========================
-// LOAD DOCTOR PROFILE
-// =========================
+
+
+
 
 async function loadDoctorProfile() {
 
@@ -98,9 +98,9 @@ async function loadDoctorProfile() {
 }
 
 
-// =========================
-// LOAD DOCTOR APPOINTMENTS
-// =========================
+
+
+
 
 async function loadDoctorAppointments() {
 
@@ -147,9 +147,9 @@ async function loadDoctorAppointments() {
 }
 
 
-// =========================
-// UPDATE SUMMARY COUNTERS
-// =========================
+
+
+
 
 function updateAppointmentCounts() {
 
@@ -170,15 +170,15 @@ function updateAppointmentCounts() {
 }
 
 
-// =========================
-// RENDER APPOINTMENTS
-// =========================
+
+
+
 
 function renderAppointments() {
 
     appointmentList.innerHTML = "";
 
-    // Apply status filter
+    
     let filteredAppointments = appointments;
 
     if (activeFilter !== "all") {
@@ -189,7 +189,7 @@ function renderAppointments() {
 
     }
 
-    // Handle empty appointments
+    
     if (filteredAppointments.length === 0) {
 
         emptyMessage.hidden = false;
@@ -209,7 +209,7 @@ function renderAppointments() {
         const patientEmail = appointment.patientId?.email || "Email unavailable";
 
 
-        // Generate action buttons based on appointment status
+        
 
         let actionButtons = "";
 
@@ -247,7 +247,7 @@ function renderAppointments() {
         }
 
 
-        // Create appointment card
+        
 
         const card = document.createElement("div");
 
@@ -318,18 +318,18 @@ function renderAppointments() {
 }
 
 
-// =========================
-// FILTER APPOINTMENTS
-// =========================
+
+
+
 
 filterButtons.forEach(button => {
 
     button.addEventListener("click", () => {
 
-        // Update active filter
+        
         activeFilter = button.dataset.status;
 
-        // Update active button styling
+        
         filterButtons.forEach(btn => {
 
             btn.classList.remove("active");
@@ -338,7 +338,7 @@ filterButtons.forEach(button => {
 
         button.classList.add("active");
 
-        // Render filtered appointments
+        
         renderAppointments();
 
     });
@@ -346,9 +346,9 @@ filterButtons.forEach(button => {
 });
 
 
-// =========================
-// HANDLE APPOINTMENT ACTIONS
-// =========================
+
+
+
 
 appointmentList.addEventListener("click", async (event) => {
 
@@ -372,7 +372,7 @@ appointmentList.addEventListener("click", async (event) => {
         button.disabled = true;
 
 
-        // Confirm appointment
+        
 
         if (button.classList.contains("confirm-btn")) {
 
@@ -381,7 +381,7 @@ appointmentList.addEventListener("click", async (event) => {
         }
 
 
-        // Reject appointment
+        
 
         else if (button.classList.contains("reject-btn")) {
 
@@ -401,7 +401,7 @@ appointmentList.addEventListener("click", async (event) => {
         }
 
 
-        // Complete appointment
+        
 
         else if (button.classList.contains("complete-btn")) {
 
@@ -429,7 +429,7 @@ appointmentList.addEventListener("click", async (event) => {
         }
 
 
-        // Handle unsuccessful response
+        
 
         if (!response.success) {
 
@@ -444,14 +444,14 @@ appointmentList.addEventListener("click", async (event) => {
         }
 
 
-        // Show success message
+        
 
         showMessage(
             response.message || "Appointment updated successfully."
         );
 
 
-        // Fetch fresh data from backend
+        
 
         await loadDoctorAppointments();
 
@@ -471,9 +471,9 @@ appointmentList.addEventListener("click", async (event) => {
 });
 
 
-// =========================
-// LOGOUT
-// =========================
+
+
+
 
 logoutBtn.addEventListener("click", async () => {
 
@@ -511,9 +511,9 @@ logoutBtn.addEventListener("click", async () => {
 });
 
 
-// =========================
-// INITIALIZE DASHBOARD
-// =========================
+
+
+
 
 async function initializeDashboard() {
 

@@ -137,16 +137,16 @@ const deactivateDoctor = asyncHandler(async (req, res) => {
     try {
         session.startTransaction();
 
-        // Step 6: Update both documents
+        
         doctor.isActive = false;
         user.isActive = false;
         user.refreshToken = null;
 
-        // Step 7: Save both documents
+        
         await doctor.save({ session });
         await user.save({ session });
 
-        // Step 8: Commit transaction
+        
         await session.commitTransaction();
 
         return res.status(200).json({
@@ -155,12 +155,12 @@ const deactivateDoctor = asyncHandler(async (req, res) => {
         });
 
     } catch (error) {
-        // If anything fails, rollback
+        
         await session.abortTransaction();
         throw error;
 
     } finally {
-        // Always close session
+        
         await session.endSession();
     }
 

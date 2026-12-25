@@ -11,7 +11,7 @@ body {
     color: #142D4E;
 }
 
-/* Header */
+
 
 .header {
     width: 100%;
@@ -55,7 +55,7 @@ body {
     background: #E2E8F0;
 }
 
-/* Main Container */
+
 
 .container {
     width: 88%;
@@ -63,7 +63,7 @@ body {
     margin: 40px auto;
 }
 
-/* Page Heading */
+
 
 .page-heading {
     display: flex;
@@ -82,7 +82,7 @@ body {
     font-size: 15px;
 }
 
-/* Appointment Summary */
+
 
 .appointment-summary {
     display: grid;
@@ -112,7 +112,7 @@ body {
     color: #142D4E;
 }
 
-/* Appointments Section */
+
 
 .appointments-section {
     background: white;
@@ -130,7 +130,7 @@ body {
     font-size: 21px;
 }
 
-/* Appointment List */
+
 
 .appointment-list {
     display: flex;
@@ -138,7 +138,7 @@ body {
     gap: 18px;
 }
 
-/* Empty and Status Messages */
+
 
 .empty-message {
     text-align: center;
@@ -153,7 +153,7 @@ body {
     margin-bottom: 15px;
 }
 
-/* Responsive Design */
+
 
 @media (max-width: 600px) {
 

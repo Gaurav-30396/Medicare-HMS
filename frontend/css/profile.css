@@ -1,5 +1,5 @@
 
-/* Global */
+
 * {
     margin: 0;
     padding: 0;
@@ -13,7 +13,7 @@ body {
     min-height: 100vh;
 }
 
-/* Header */
+
 .header {
     background: #0b2441;
     padding: 16px 5%;
@@ -39,7 +39,7 @@ body {
     text-decoration: underline;
 }
 
-/* Profile Container */
+
 .profile-container {
     max-width: 650px;
     margin: 50px auto;
@@ -61,7 +61,7 @@ body {
     font-size: 14px;
 }
 
-/* Profile Card */
+
 .profile-card {
     background: white;
     padding: 35px;
@@ -69,7 +69,7 @@ body {
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
 }
 
-/* Avatar */
+
 .profile-avatar {
     width: 75px;
     height: 75px;
@@ -96,14 +96,14 @@ body {
     margin-top: 5px;
 }
 
-/* Divider */
+
 .divider {
     height: 1px;
     background: #e5eaf0;
     margin: 25px 0;
 }
 
-/* Profile Details */
+
 .detail-section {
     margin-bottom: 22px;
 }
@@ -133,7 +133,7 @@ body {
     text-decoration: underline;
 }
 
-/* Input Fields */
+
 .input-group input {
     width: 100%;
     padding: 13px;
@@ -150,7 +150,7 @@ body {
     border-color: #0875c9;
 }
 
-/* Save and Cancel Buttons */
+
 .action-buttons {
     display: none;
     gap: 10px;
@@ -183,13 +183,13 @@ body {
     background: #dce4ec;
 }
 
-/* Account Actions */
+
 .account-actions h3 {
     font-size: 17px;
     margin-bottom: 15px;
 }
 
-/* Appointment Button */
+
 .appointment-btn {
     width: 100%;
     padding: 13px;
@@ -208,7 +208,7 @@ body {
     background: #08365c;
 }
 
-/* Logout Button */
+
 .logout-btn {
     width: 100%;
     padding: 13px;
@@ -227,7 +227,7 @@ body {
     color: white;
 }
 
-/* Footer */
+
 footer {
     text-align: center;
     padding: 20px;
@@ -235,7 +235,7 @@ footer {
     font-size: 13px;
 }
 
-/* Responsive */
+
 @media (max-width: 480px) {
 
     .profile-container {

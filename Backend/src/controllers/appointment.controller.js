@@ -6,11 +6,11 @@ import { ApiError } from "../utils/ApiError.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import mongoose from "mongoose";
 
-// Create Appointment
+
 const createAppointment = asyncHandler(async (req, res) => {
     const { doctorId, startTime, endTime, reason } = req.body;
 
-    // Validate required fields
+    
     if (!doctorId) {
         throw new ApiError(400, "Doctor ID is required");
     }
@@ -27,7 +27,7 @@ const createAppointment = asyncHandler(async (req, res) => {
         throw new ApiError(400, "Reason is required");
     }
 
-    // Validate dates
+    
     const newStart = new Date(startTime);
     const newEnd = new Date(endTime);
 
@@ -43,12 +43,12 @@ const createAppointment = asyncHandler(async (req, res) => {
         throw new ApiError(400, "End time must be after start time");
     }
 
-    // Validate Doctor ID
+    
     if (!mongoose.Types.ObjectId.isValid(doctorId)) {
         throw new ApiError(400, "Invalid doctor ID");
     }
 
-    // Check whether doctor exists and is active
+    
     const doctor = await Doctor.findOne({
         _id: doctorId,
         isActive: true
@@ -58,7 +58,7 @@ const createAppointment = asyncHandler(async (req, res) => {
         throw new ApiError(404, "Doctor not found or unavailable");
     }
 
-    // Check appointment time overlap
+    
     const existingAppointment = await Appointment.findOne({
         doctorId: doctor._id,
         status: {
@@ -79,7 +79,7 @@ const createAppointment = asyncHandler(async (req, res) => {
         );
     }
 
-    // Create appointment
+    
     const appointment = await Appointment.create({
         patientId: req.user._id,
         doctorId: doctor._id,
@@ -96,7 +96,7 @@ const createAppointment = asyncHandler(async (req, res) => {
 });
 
 
-// Get logged-in patient's appointments
+
 const getPatientAppointments = asyncHandler(async (req, res) => {
 
     const appointments = await Appointment.find({
@@ -118,24 +118,24 @@ const getPatientAppointments = asyncHandler(async (req, res) => {
 });
 
 
-// Confirm Appointment
+
 const confirmAppointment = asyncHandler(async (req, res) => {
 
     const { appointmentId } = req.params;
 
-    // Validate appointment ID
+    
     if (!mongoose.Types.ObjectId.isValid(appointmentId)) {
         throw new ApiError(400, "Invalid appointment ID");
     }
 
-    // Find appointment
+    
     const appointment = await Appointment.findById(appointmentId);
 
     if (!appointment) {
         throw new ApiError(404, "Appointment not found");
     }
 
-    // Find logged-in doctor's profile
+    
     const doctor = await Doctor.findOne({
         userId: req.user._id,
         isActive: true
@@ -145,12 +145,12 @@ const confirmAppointment = asyncHandler(async (req, res) => {
         throw new ApiError(404, "Doctor profile not found");
     }
 
-    // Check appointment ownership
+    
     if (!appointment.doctorId.equals(doctor._id)) {
         throw new ApiError(403, "You cannot confirm this appointment");
     }
 
-    // Only pending appointments can be confirmed
+    
     if (appointment.status !== "pending") {
         throw new ApiError(
             400,
@@ -169,24 +169,24 @@ const confirmAppointment = asyncHandler(async (req, res) => {
 });
 
 
-// Reject Appointment
+
 const rejectAppointment = asyncHandler(async (req, res) => {
 
     const { appointmentId } = req.params;
 
-    // Validate appointment ID
+    
     if (!mongoose.Types.ObjectId.isValid(appointmentId)) {
         throw new ApiError(400, "Invalid appointment ID");
     }
 
-    // Find appointment
+    
     const appointment = await Appointment.findById(appointmentId);
 
     if (!appointment) {
         throw new ApiError(404, "Appointment not found");
     }
 
-    // Find logged-in doctor's profile
+    
     const doctor = await Doctor.findOne({
         userId: req.user._id,
         isActive: true
@@ -196,12 +196,12 @@ const rejectAppointment = asyncHandler(async (req, res) => {
         throw new ApiError(404, "Doctor profile not found");
     }
 
-    // Check appointment ownership
+    
     if (!appointment.doctorId.equals(doctor._id)) {
         throw new ApiError(403, "You cannot reject this appointment");
     }
 
-    // Only pending appointments can be rejected
+    
     if (appointment.status !== "pending") {
         throw new ApiError(
             400,
@@ -223,24 +223,24 @@ const rejectAppointment = asyncHandler(async (req, res) => {
 const cancelAppointment = asyncHandler(async (req, res) => {
     const { appointmentId } = req.params;
 
-    // Validate appointment ID
+    
     if (!mongoose.Types.ObjectId.isValid(appointmentId)) {
         throw new ApiError(400, "Invalid appointment ID");
     }
 
-    // Find appointment
+    
     const appointment = await Appointment.findById(appointmentId);
 
     if (!appointment) {
         throw new ApiError(404, "Appointment not found");
     }
 
-    // Verify appointment ownership
+    
     if (!appointment.patientId.equals(req.user._id)) {
         throw new ApiError(403, "You cannot cancel this appointment");
     }
 
-    // Only pending or confirmed appointments can be cancelled
+    
     if (
         appointment.status !== "pending" &&
         appointment.status !== "confirmed"
@@ -251,7 +251,7 @@ const cancelAppointment = asyncHandler(async (req, res) => {
         );
     }
 
-    // Update appointment status
+    
     appointment.status = "cancelled";
     await appointment.save();
 
@@ -380,7 +380,7 @@ const getAllAppointments = asyncHandler(async (req, res) => {
 });
 
 
-// Export controllers
+
 export {
     createAppointment,
     getAllAppointments,

@@ -12,7 +12,7 @@ const createAdmin = async () => {
         console.log("Database connected successfully");
         const { ADMIN_NAME, ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
         if (!ADMIN_NAME || !ADMIN_EMAIL || !ADMIN_PASSWORD) {
-            // Yahan error throw karna hai
+            
             throw new Error("Admin credentials are missing");
         }
         const admin = await User.findOne({ role: "admin" });

@@ -4,18 +4,18 @@ import { getDoctors, createAppointment } from "./api.js";
 const doctorList = document.getElementById("doctorList");
 const emptyMessage = document.getElementById("emptyMessage");
 
-// Booking form elements
+
 const bookingFormSection = document.getElementById("bookingFormSection");
 const selectedDoctor = document.getElementById("selectedDoctor");
 const appointmentForm = document.getElementById("appointmentForm");
 const cancelBookingBtn = document.getElementById("cancelBookingBtn");
 const formMessage = document.getElementById("formMessage");
 
-// Store the selected doctor's ID
+
 let selectedDoctorId = null;
 
 
-// Load available doctors
+
 async function loadDoctors() {
 
     try {
@@ -72,7 +72,7 @@ async function loadDoctors() {
             bookButton.classList.add("book-btn");
             bookButton.textContent = "Book Appointment";
 
-            // Open booking form when clicked
+            
             bookButton.addEventListener("click", () => {
 
                 selectedDoctorId = doctor._id;
@@ -121,7 +121,7 @@ async function loadDoctors() {
 }
 
 
-// Cancel booking
+
 cancelBookingBtn.addEventListener("click", () => {
 
     bookingFormSection.hidden = true;
@@ -135,42 +135,42 @@ cancelBookingBtn.addEventListener("click", () => {
 });
 
 
-// Submit appointment form
+
 appointmentForm.addEventListener("submit", async (event) => {
 
     event.preventDefault();
 
-    // Get form values
+    
     const startTime = document.getElementById("startTime").value;
     const endTime = document.getElementById("endTime").value;
     const reason = document.getElementById("reason").value.trim();
 
-    // Check selected doctor
+    
     if (!selectedDoctorId) {
         formMessage.textContent = "Please select a doctor first.";
         return;
     }
 
-    // Convert dates into Date objects
+    
     const startDate = new Date(startTime);
     const endDate = new Date(endTime);
     const currentDate = new Date();
 
-    // Validate start time
+    
     if (startDate <= currentDate) {
         formMessage.textContent =
             "Appointment must be scheduled in the future.";
         return;
     }
 
-    // Validate end time
+    
     if (endDate <= startDate) {
         formMessage.textContent =
             "End time must be after start time.";
         return;
     }
 
-    // Validate reason
+    
     if (!reason) {
         formMessage.textContent =
             "Please enter the reason for your appointment.";
@@ -188,7 +188,7 @@ appointmentForm.addEventListener("submit", async (event) => {
 
         formMessage.textContent = "";
 
-        // Send appointment details to backend
+        
         const result = await createAppointment(
             selectedDoctorId,
             startDate.toISOString(),
@@ -228,5 +228,5 @@ appointmentForm.addEventListener("submit", async (event) => {
 });
 
 
-// Initial function call
+
 loadDoctors();

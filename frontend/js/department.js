@@ -8,7 +8,7 @@ import {
 } from "./api.js";
 
 
-// DOM ELEMENTS
+
 const departmentList = document.getElementById("departmentList");
 const emptyMessage = document.getElementById("emptyMessage");
 
@@ -26,7 +26,7 @@ const cancelBtn = document.getElementById("cancelBtn");
 const statusMessage = document.getElementById("statusMessage");
 
 
-// CREATE DEPARTMENT CARD
+
 function createDepartmentCard(department, isActive) {
 
     const card = document.createElement("div");
@@ -42,7 +42,7 @@ function createDepartmentCard(department, isActive) {
 
     if (isActive) {
 
-        // DEACTIVATE BUTTON
+        
         actionBtn.textContent = "Deactivate";
 
         actionBtn.addEventListener("click", async () => {
@@ -65,7 +65,7 @@ function createDepartmentCard(department, isActive) {
 
     } else {
 
-        // ACTIVATE BUTTON
+        
         actionBtn.textContent = "Activate";
 
         actionBtn.addEventListener("click", async () => {
@@ -96,10 +96,10 @@ function createDepartmentCard(department, isActive) {
 }
 
 
-// FETCH AND DISPLAY DEPARTMENTS
+
 async function loadDepartments() {
 
-    // FETCH ACTIVE DEPARTMENTS
+    
     const result = await getDepartments();
 
     if (result.success) {
@@ -133,7 +133,7 @@ async function loadDepartments() {
     }
 
 
-    // FETCH DEACTIVATED DEPARTMENTS
+    
     const deactivatedResult = await getDeactivatedDepartments();
 
     if (deactivatedResult.success) {
@@ -169,7 +169,7 @@ async function loadDepartments() {
 }
 
 
-// SHOW CREATE FORM
+
 createBtn.addEventListener("click", () => {
 
     createForm.style.display = "block";
@@ -177,7 +177,7 @@ createBtn.addEventListener("click", () => {
 });
 
 
-// HIDE CREATE FORM
+
 cancelBtn.addEventListener("click", () => {
 
     createForm.style.display = "none";
@@ -187,7 +187,7 @@ cancelBtn.addEventListener("click", () => {
 });
 
 
-// CREATE DEPARTMENT
+
 departmentForm.addEventListener("submit", async (event) => {
 
     event.preventDefault();
@@ -221,5 +221,5 @@ departmentForm.addEventListener("submit", async (event) => {
 });
 
 
-// INITIAL LOAD
+
 loadDepartments();

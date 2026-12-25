@@ -1,7 +1,7 @@
 
-/* =========================
-   GLOBAL STYLING
-========================= */
+
+
+
 
 * {
     margin: 0;
@@ -18,9 +18,9 @@ body {
     flex-direction: column;
 }
 
-/* =========================
-   HEADER
-========================= */
+
+
+
 
 .header {
     width: 100%;
@@ -62,9 +62,9 @@ body {
     background-color: #055e68;
 }
 
-/* =========================
-   DASHBOARD CONTAINER
-========================= */
+
+
+
 
 .dashboard-container {
     width: 84%;
@@ -88,9 +88,9 @@ body {
     color: #64748b;
 }
 
-/* =========================
-   SUMMARY CARDS
-========================= */
+
+
+
 
 .summary-section {
     display: grid;
@@ -133,9 +133,9 @@ body {
     color: #163b50;
 }
 
-/* =========================
-   MANAGEMENT SECTION
-========================= */
+
+
+
 
 .management-section h2 {
     font-size: 23px;
@@ -182,9 +182,9 @@ body {
     color: #087f8c;
 }
 
-/* =========================
-   FOOTER
-========================= */
+
+
+
 
 footer {
     width: 100%;
@@ -195,9 +195,9 @@ footer {
     font-size: 14px;
 }
 
-/* =========================
-   RESPONSIVE DESIGN
-========================= */
+
+
+
 
 @media (max-width: 900px) {
     .summary-section {

@@ -16,7 +16,7 @@ dotenv.config();
 
 const app = express();
 
-// Middlewares
+
 app.use(cors({
     origin: process.env.FRONTEND_URL || "http://127.0.0.1:5500",
     credentials: true
@@ -25,8 +25,8 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
-// Routes
-// Health Check Route
+
+
 app.get("/", (req, res) => {
     res.status(200).json({
         success: true,
@@ -39,12 +39,12 @@ app.use("/api/v1/appointments", appointmentRouter);
 app.use("/api/v1/admin", adminRouter)
 app.use("/api/v1/departments", departmentRouter);
 
-// Error handling middleware (routes ke baad)
+
 app.use(errorHandler);
 
 const PORT = process.env.PORT || 8000;
 
-// Connect Database first, then start server
+
 connectDB()
     .then(() => {
         app.listen(PORT, () => {

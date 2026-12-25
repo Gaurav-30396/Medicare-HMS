@@ -1,5 +1,5 @@
 
-/* Global */
+
 * {
     margin: 0;
     padding: 0;
@@ -13,7 +13,7 @@ body {
     min-height: 100vh;
 }
 
-/* Header */
+
 .header {
     background: #0b2441;
     padding: 16px 5%;
@@ -39,14 +39,14 @@ body {
     text-decoration: underline;
 }
 
-/* Main Container */
+
 .appointments-container {
     max-width: 1000px;
     margin: 45px auto;
     padding: 0 20px;
 }
 
-/* Heading */
+
 .page-heading {
     margin-bottom: 30px;
 }
@@ -61,7 +61,7 @@ body {
     font-size: 14px;
 }
 
-/* Summary Cards */
+
 .summary-section {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -88,7 +88,7 @@ body {
     margin-top: 7px;
 }
 
-/* Appointment Section */
+
 .appointment-section {
     background: white;
     padding: 28px;
@@ -104,7 +104,7 @@ body {
     font-size: 21px;
 }
 
-/* Appointment Cards */
+
 .appointment-list {
     display: flex;
     flex-direction: column;
@@ -123,7 +123,7 @@ body {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
 }
 
-/* Card Top */
+
 .appointment-top {
     display: flex;
     align-items: center;
@@ -137,7 +137,7 @@ body {
     font-weight: bold;
 }
 
-/* Status */
+
 .status {
     padding: 6px 12px;
     border-radius: 20px;
@@ -160,7 +160,7 @@ body {
     color: #c53030;
 }
 
-/* Doctor Details */
+
 .doctor-details {
     display: flex;
     align-items: center;
@@ -191,7 +191,7 @@ body {
     color: #718096;
 }
 
-/* Appointment Information */
+
 .appointment-info {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -216,7 +216,7 @@ body {
     font-weight: 600;
 }
 
-/* Empty Message */
+
 .empty-message {
     display: none;
     text-align: center;
@@ -224,7 +224,7 @@ body {
     padding: 30px 10px;
 }
 
-/* Footer */
+
 footer {
     text-align: center;
     padding: 20px;
@@ -232,7 +232,7 @@ footer {
     font-size: 13px;
 }
 
-/* Responsive */
+
 @media (max-width: 750px) {
 
     .summary-section {
@@ -266,9 +266,9 @@ footer {
 
 }
 
-/* =========================
-   CANCEL APPOINTMENT BUTTON
-========================= */
+
+
+
 
 .cancel-btn {
     display: inline-flex;

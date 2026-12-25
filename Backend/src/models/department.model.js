@@ -16,7 +16,7 @@ const departmentSchema = new mongoose.Schema({
         type: Boolean,
         default: true
     }
-    // Your fields here
+    
 });
 
 export const Department = mongoose.model("Department", departmentSchema);

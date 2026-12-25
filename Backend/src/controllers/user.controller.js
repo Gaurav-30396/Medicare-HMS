@@ -10,7 +10,7 @@ import jwt from "jsonwebtoken";
 import { Doctor } from "../models/doctor.model.js";
 import mongoose from "mongoose";
 
-// Cookie options for local and production environments
+
 const options = {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
@@ -21,7 +21,7 @@ const registerUser = asyncHandler(async (req, res) => {
 
     const { name, email, password } = req.body;
 
-    // Validation
+    
     if (!name?.trim()) {
         throw new ApiError(400, "Name is required");
     }
@@ -34,10 +34,10 @@ const registerUser = asyncHandler(async (req, res) => {
         throw new ApiError(400, "Password is required");
     }
 
-    // Normalize email
+    
     const normalizedEmail = email.trim().toLowerCase();
 
-    // Check existing user
+    
     const existedUser = await User.findOne({
         email: normalizedEmail
     });
@@ -46,7 +46,7 @@ const registerUser = asyncHandler(async (req, res) => {
         throw new ApiError(409, "User already exists");
     }
 
-    // Create user
+    
     const user = await User.create({
         name,
         email: normalizedEmail,
@@ -54,19 +54,19 @@ const registerUser = asyncHandler(async (req, res) => {
         role: "patient"
     });
 
-    // Generate tokens
+    
     const accessToken = generateAccessToken(user);
     const refreshToken = generateRefreshToken(user);
 
-    // Save refresh token
+    
     user.refreshToken = refreshToken;
     await user.save({ validateBeforeSave: false });
 
-    // Fetch safe user details
+    
     const createdUser = await User.findById(user._id)
         .select("-password -refreshToken");
 
-    // Send response
+    
     return res.status(201)
         .cookie("accessToken", accessToken, options)
         .cookie("refreshToken", refreshToken, options)
@@ -133,10 +133,10 @@ const loginUser = asyncHandler(async (req, res) => {
 
 const refreshAccessToken = asyncHandler(async (req, res) => {
 
-    // 1. Get incoming refresh token
+    
     const incomingRefreshToken = req.cookies?.refreshToken;
 
-    // 2. Verify refresh token
+    
     if (!incomingRefreshToken) {
         throw new ApiError(401, "Refresh token is required");
     }
@@ -146,30 +146,30 @@ const refreshAccessToken = asyncHandler(async (req, res) => {
         process.env.REFRESH_TOKEN_SECRET
     );
 
-    // 3. Find user
+    
     const user = await User.findById(decodedToken._id);
 
     if (!user) {
         throw new ApiError(401, "Invalid refresh token");
     }
 
-    // 4. Compare refresh tokens
+    
     if (incomingRefreshToken !== user.refreshToken) {
         throw new ApiError(401, "Invalid refresh token");
     }
 
-    // 5. Generate new tokens
+    
     const accessToken = generateAccessToken(user);
     const refreshToken = generateRefreshToken(user);
 
-    // 6. Save new refresh token
+    
     user.refreshToken = refreshToken;
 
     await user.save({
         validateBeforeSave: false
     });
 
-    // 7. Send response
+    
     return res.status(200)
         .cookie("accessToken", accessToken, options)
         .cookie("refreshToken", refreshToken, options)

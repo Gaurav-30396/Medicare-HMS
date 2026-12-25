@@ -402,7 +402,7 @@ export async function getAllAppointments() {
 }
 
 
-// Book appointment
+
 export async function createAppointment(
     doctorId,
     startTime,
@@ -440,7 +440,7 @@ export async function createAppointment(
     }
 }
 
-// Cancel appointment
+
 export async function cancelAppointment(appointmentId) {
 
     try {
@@ -467,7 +467,7 @@ export async function cancelAppointment(appointmentId) {
 
 
 
-// Get logged-in doctor's appointments
+
 export async function getDoctorAppointments() {
 
     try {
@@ -492,7 +492,7 @@ export async function getDoctorAppointments() {
 }
 
 
-// Confirm appointment
+
 export async function confirmAppointment(appointmentId) {
 
     try {
@@ -517,7 +517,7 @@ export async function confirmAppointment(appointmentId) {
 }
 
 
-// Reject appointment
+
 export async function rejectAppointment(appointmentId) {
 
     try {
@@ -542,7 +542,7 @@ export async function rejectAppointment(appointmentId) {
 }
 
 
-// Complete appointment
+
 export async function completeAppointment(appointmentId) {
 
     try {

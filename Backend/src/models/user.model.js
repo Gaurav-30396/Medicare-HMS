@@ -18,7 +18,7 @@ const userSchema = new mongoose.Schema({
     },
     role: {
         type: String,
-        enum: ["admin", "doctor", "patient"], // iske alawa aur koi choice nhi...
+        enum: ["admin", "doctor", "patient"], 
         default: "patient"
     },
     refreshToken: {
@@ -37,11 +37,11 @@ userSchema.pre("save", async function () {
         return;
     }
 
-    this.password = await bcrypt.hash(this.password, 10); // 10 cost salting,
-    //  salting means adding extra string to the password and then hashing it... 
-    // it is different for different users
+    this.password = await bcrypt.hash(this.password, 10); 
+    
+    
 });
-// password comparision for login
+
 userSchema.methods.isPasswordCorrect = async function (password) {
     return await bcrypt.compare(password, this.password);
 };

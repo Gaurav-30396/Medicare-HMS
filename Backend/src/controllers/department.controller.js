@@ -6,7 +6,7 @@ import { ApiError } from "../utils/ApiError.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 
 
-// CREATE DEPARTMENT
+
 const createDepartment = asyncHandler(async (req, res) => {
 
     const { name, description } = req.body;
@@ -43,7 +43,7 @@ const createDepartment = asyncHandler(async (req, res) => {
 });
 
 
-// GET ACTIVE DEPARTMENTS
+
 const getDepartments = asyncHandler(async (req, res) => {
 
     const departments = await Department.find({
@@ -61,7 +61,7 @@ const getDepartments = asyncHandler(async (req, res) => {
 });
 
 
-// GET DEPARTMENT BY ID
+
 const getDepartmentById = asyncHandler(async (req, res) => {
 
     const { departmentId } = req.params;
@@ -88,7 +88,7 @@ const getDepartmentById = asyncHandler(async (req, res) => {
 });
 
 
-// UPDATE DEPARTMENT
+
 const updateDepartment = asyncHandler(async (req, res) => {
 
     const { departmentId } = req.params;
@@ -140,7 +140,7 @@ const updateDepartment = asyncHandler(async (req, res) => {
 });
 
 
-// DEACTIVATE DEPARTMENT
+
 const deactivateDepartment = asyncHandler(async (req, res) => {
 
     const { departmentId } = req.params;
@@ -172,7 +172,7 @@ const deactivateDepartment = asyncHandler(async (req, res) => {
 });
 
 
-// GET DEACTIVATED DEPARTMENTS
+
 const getDeactivatedDepartments = asyncHandler(async (req, res) => {
 
     const departments = await Department.find({
@@ -190,7 +190,7 @@ const getDeactivatedDepartments = asyncHandler(async (req, res) => {
 });
 
 
-// ACTIVATE DEPARTMENT
+
 const activateDepartment = asyncHandler(async (req, res) => {
 
     const { departmentId } = req.params;

@@ -1,7 +1,7 @@
 
-/* =========================
-   GLOBAL STYLING
-========================= */
+
+
+
 
 * {
     margin: 0;
@@ -18,9 +18,9 @@ body {
     flex-direction: column;
 }
 
-/* =========================
-   HEADER
-========================= */
+
+
+
 
 .header {
     width: 100%;
@@ -50,9 +50,9 @@ body {
     color: #055e68;
 }
 
-/* =========================
-   MAIN CONTAINER
-========================= */
+
+
+
 
 .booking-container {
     width: 84%;
@@ -76,9 +76,9 @@ body {
     color: #64748b;
 }
 
-/* =========================
-   DOCTOR SECTION
-========================= */
+
+
+
 
 .doctor-section h2 {
     font-size: 23px;
@@ -92,9 +92,9 @@ body {
     gap: 25px;
 }
 
-/* =========================
-   DOCTOR CARD
-========================= */
+
+
+
 
 .doctor-card {
     background-color: #ffffff;
@@ -141,9 +141,9 @@ body {
     background-color: #055e68;
 }
 
-/* =========================
-   EMPTY MESSAGE
-========================= */
+
+
+
 
 .empty-message {
     display: none;
@@ -155,9 +155,9 @@ body {
     border: 1px solid #e2e8f0;
 }
 
-/* =========================
-   FOOTER
-========================= */
+
+
+
 
 footer {
     width: 100%;
@@ -168,9 +168,9 @@ footer {
     font-size: 14px;
 }
 
-/* =========================
-   RESPONSIVE DESIGN
-========================= */
+
+
+
 
 @media (max-width: 600px) {
     .header {

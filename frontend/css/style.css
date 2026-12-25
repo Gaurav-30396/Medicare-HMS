@@ -1,7 +1,7 @@
 
-/* =========================
-   GLOBAL STYLING
-========================= */
+
+
+
 
 * {
     margin: 0;
@@ -21,9 +21,9 @@ body {
 }
 
 
-/* =========================
-   TOP CONTACT BAR
-========================= */
+
+
+
 
 .header {
     display: flex;
@@ -63,7 +63,7 @@ body {
 }
 
 
-/* Login and Signup */
+
 
 .auth-buttons {
     display: flex;
@@ -101,9 +101,9 @@ body {
 }
 
 
-/* =========================
-   NAVIGATION BAR
-========================= */
+
+
+
 
 .home {
     display: flex;
@@ -123,7 +123,7 @@ body {
 }
 
 
-/* Logo */
+
 
 .logo {
     display: flex;
@@ -150,7 +150,7 @@ body {
 }
 
 
-/* Navigation Links */
+
 
 .navbar {
     display: flex;
@@ -179,20 +179,20 @@ body {
     transition: color 0.3s ease;
 }
 
-/* Hover Effect */
+
 
 .nav-links a:hover {
     color: #08a996;
 }
 
-/* Active Link */
+
 
 .nav-links a.active {
     color: #08a996;
 }
 
 
-/* Appointment Button */
+
 
 .appointment-btn {
     display: inline-block;
@@ -214,9 +214,9 @@ body {
 }
 
 
-/* =========================
-   COMMON SECTION STYLING
-========================= */
+
+
+
 
 .section {
     padding: 85px 8%;
@@ -231,9 +231,9 @@ body {
 }
 
 
-/* =========================
-   HERO SECTION
-========================= */
+
+
+
 
 .hero {
     display: flex;
@@ -284,7 +284,7 @@ body {
 }
 
 
-/* Buttons */
+
 
 .primary-btn {
     display: inline-block;
@@ -325,7 +325,7 @@ body {
 }
 
 
-/* Hero Image */
+
 
 .hero-image {
     flex: 1;
@@ -346,9 +346,9 @@ body {
 }
 
 
-/* =========================
-   ABOUT SECTION
-========================= */
+
+
+
 
 .about {
     display: flex;
@@ -387,9 +387,9 @@ body {
 }
 
 
-/* =========================
-   SERVICES SECTION
-========================= */
+
+
+
 
 .services {
     background: #f3f9ff;
@@ -448,9 +448,9 @@ body {
 }
 
 
-/* =========================
-   WHY CHOOSE US
-========================= */
+
+
+
 
 .why-us {
     background: white;
@@ -482,9 +482,9 @@ body {
 }
 
 
-/* =========================
-   CONTACT SECTION
-========================= */
+
+
+
 
 .contact-section {
     text-align: center;
@@ -505,9 +505,9 @@ body {
 }
 
 
-/* =========================
-   FOOTER
-========================= */
+
+
+
 
 .footer {
     display: flex;
@@ -532,9 +532,9 @@ body {
 }
 
 
-/* =========================
-   RESPONSIVE DESIGN
-========================= */
+
+
+
 
 @media (max-width: 1000px) {
 
